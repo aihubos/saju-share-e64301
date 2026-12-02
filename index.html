@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="개인정보와 사주 간지를 가린 공유용 사주 노트입니다.">
+  <title>J님의 사주 노트 · 공유용</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --ink: #0f2d4a;
+      --muted: #4f7aa5;
+      --body: #3d648d;
+      --line: #d9e7f5;
+      --blue: #1d6fe8;
+      --card-shadow: 0 24px 60px rgba(59,130,246,0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% -10%, rgba(191,219,254,0.7), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(147,197,253,0.45), transparent 32%),
+        linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+    }
+    .shell {
+      width: min(1100px, calc(100% - 32px));
+      margin: 24px auto 48px;
+    }
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      border: 1px solid #e2dad0;
+      background: linear-gradient(180deg, rgba(255,251,247,0.96) 0%, rgba(248,242,236,0.92) 100%);
+      box-shadow: 0 30px 90px rgba(17,24,39,0.1);
+    }
+    .frame::before, .frame::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: 999px;
+      filter: blur(48px);
+    }
+    .frame::before {
+      left: -9rem; top: -8rem; width: 18rem; height: 18rem;
+      background: radial-gradient(circle, rgba(191,219,254,0.85) 0%, rgba(191,219,254,0) 70%);
+    }
+    .frame::after {
+      right: -7rem; top: 12rem; width: 16rem; height: 16rem;
+      background: radial-gradient(circle, rgba(147,197,253,0.45) 0%, rgba(147,197,253,0) 72%);
+    }
+    .inner { position: relative; z-index: 1; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 28px; }
+    @media (min-width: 768px) { .inner { padding: 32px; gap: 32px; } }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,0.75);
+      padding: 36px 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top left, rgba(191,219,254,0.8), transparent 32%),
+        radial-gradient(circle at right, rgba(147,197,253,0.65), transparent 34%),
+        linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(226,240,255,0.82) 100%);
+      box-shadow: 0 28px 72px rgba(59,130,246,0.16);
+    }
+    .kicker {
+      display: inline-block;
+      border-radius: 999px;
+      border: 1px solid #b9d7f6;
+      background: rgba(255,255,255,0.78);
+      color: #235589;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .notice {
+      margin: 18px auto 0;
+      max-width: 40rem;
+      border-radius: 18px;
+      border: 1px solid #d8e7f6;
+      background: rgba(248,251,255,0.86);
+      color: #456b95;
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 12px 16px;
+    }
+
+    .card, .panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(233,244,255,0.78) 100%);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(16px);
+    }
+    .profile { padding: 28px 24px; max-width: 420px; margin: 0 auto; }
+    .emoji { display: block; text-align: center; font-size: 4.5rem; line-height: 1; }
+    .profile h2 { margin: 16px 0 4px; text-align: center; font-size: 1.7rem; letter-spacing: -0.04em; }
+    .role { margin: 0; text-align: center; color: #5580ad; font-size: 14px; font-weight: 500; }
+    .badges, .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .badge, .tag {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge { border: 1px solid #b9d7f6; background: rgba(255,255,255,0.78); color: #235589; }
+    .tag { border: 1px solid #cae2fb; background: #f4faff; color: #33618c; }
+    .ilju { margin-top: 18px; text-align: center; }
+    .ilju strong { display: block; letter-spacing: 0.18em; font-size: 15px; }
+    .ilju span { display: block; margin-top: 4px; color: #4c739b; font-size: 14px; }
+
+    .bars { margin-top: 20px; display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 3.5rem 1fr 3.2rem; align-items: center; gap: 12px; }
+    .bar-label { font-size: 12px; font-weight: 700; color: #35597f; }
+    .bar-track { height: 10px; border-radius: 999px; background: #d7e6f5; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .mok { background: linear-gradient(90deg,#22c55e,#4ade80); }
+    .hwa { background: linear-gradient(90deg,#f97316,#fb923c); }
+    .to { background: linear-gradient(90deg,#eab308,#facc15); }
+    .geum { background: linear-gradient(90deg,#94a3b8,#cbd5e1); }
+    .su { background: linear-gradient(90deg,#3b82f6,#60a5fa); }
+    .bar-val { text-align: right; font-size: 12px; font-weight: 800; color: #35597f; }
+    .bar-val.warn { color: #dc2626; }
+
+    .section-title { text-align: center; }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      letter-spacing: -0.05em;
+    }
+    .rule {
+      width: 64px; height: 3px; margin: 16px auto 0; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(29,111,232,0.9), rgba(96,165,250,0.85));
+    }
+
+    .analysis { padding: 24px; }
+    .person-head {
+      display: flex; flex-direction: column; gap: 12px;
+      border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .person-head { flex-direction: row; align-items: center; }
+    }
+    .person-head .emoji { font-size: 4rem; text-align: left; }
+    .person-head h3 { margin: 0; font-size: 2rem; letter-spacing: -0.05em; }
+    .person-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .grid-2 { display: grid; gap: 16px; margin-top: 20px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .box {
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.68);
+      box-shadow: 0 16px 40px rgba(59,130,246,0.08);
+      padding: 20px;
+    }
+    .box h4 { margin: 0 0 14px; font-size: 18px; letter-spacing: -0.03em; }
+    .box .summary { margin: -8px 0 14px; color: #5981ab; font-size: 14px; }
+
+    .callout {
+      border-radius: 22px;
+      border: 1px solid;
+      padding: 16px 20px;
+      box-shadow: 0 18px 36px rgba(37,99,235,0.08);
+    }
+    .callout + .callout { margin-top: 12px; }
+    .callout .ctitle { margin: 0 0 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .callout p { margin: 0; font-size: 14px; line-height: 1.7; }
+    .callout p + p { margin-top: 8px; }
+    .green { border-color: #9dd8ba; background: linear-gradient(180deg, rgba(236,253,245,0.92), rgba(220,252,231,0.86)); }
+    .green .ctitle { color: #166534; } .green p { color: #21503b; }
+    .yellow { border-color: #f2d182; background: linear-gradient(180deg, rgba(255,251,235,0.94), rgba(254,243,199,0.88)); }
+    .yellow .ctitle { color: #9a5b0a; } .yellow p { color: #6f4d1e; }
+    .red { border-color: #f1b6b6; background: linear-gradient(180deg, rgba(254,242,242,0.94), rgba(254,226,226,0.88)); }
+    .red .ctitle { color: #b42318; } .red p { color: #7f1d1d; }
+    .blue { border-color: #b5d6ff; background: linear-gradient(180deg, rgba(239,246,255,0.94), rgba(219,234,254,0.88)); }
+    .blue .ctitle { color: #1d4ed8; } .blue p { color: #24456a; }
+    .purple { border-color: #d4c2ff; background: linear-gradient(180deg, rgba(245,243,255,0.94), rgba(233,213,255,0.84)); }
+    .purple .ctitle { color: #6d28d9; } .purple p { color: #4a3170; }
+
+    .fortunes { display: grid; gap: 12px; }
+    @media (min-width: 640px) { .fortunes { grid-template-columns: 1fr 1fr; } }
+    .fortune {
+      border-radius: 20px;
+      border: 1px solid #d8e7f6;
+      background: #f8fbff;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
+    }
+    .fortune .label { margin: 0; font-size: 12px; font-weight: 800; color: var(--muted); }
+    .fortune p { margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: var(--body); }
+
+    .tabs { display: inline-flex; gap: 8px; border-radius: 999px; border: 1px solid #c9def6; background: #f6fbff; padding: 6px; }
+    .tabs button {
+      border: 0; cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px; font-weight: 700;
+      font-family: inherit;
+      background: transparent;
+      color: var(--muted);
+    }
+    .tabs button[aria-pressed="true"] {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(29,111,232,0.26);
+    }
+    .routine-list {
+      margin-top: 16px;
+      border-radius: 20px;
+      border: 1px solid #d8e7f6;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+    .routine-list div {
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--body);
+    }
+    .routine-list div + div { border-top: 1px solid #dbe8f6; }
+    .routine-panel[hidden] { display: none; }
+
+    .year-card { padding: 24px; }
+    .year-card .emoji { font-size: 2.4rem; text-align: left; }
+    .year-card h3 { margin: 12px 0 0; font-size: 1.25rem; }
+    .pill {
+      display: inline-flex;
+      margin-top: 12px;
+      border-radius: 999px;
+      border: 1px solid #8fe0b4;
+      background: #e8fbef;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+    }
+    .desc { margin: 16px 0 0; display: grid; gap: 8px; }
+    .desc p { margin: 0; font-size: 14px; line-height: 1.7; color: #43688f; }
+
+    .guide { padding: 20px; }
+    .guide h3 { margin: 0; font-size: 18px; }
+    .guide-item {
+      margin-top: 16px;
+      border-radius: 22px;
+      border: 1px solid #dbe8f6;
+      background: #f8fbff;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .guide-item .marker { font-size: 18px; line-height: 1; }
+    .guide-item strong { display: block; font-size: 14px; margin-bottom: 6px; }
+    .guide-item p { margin: 0; font-size: 14px; line-height: 1.7; color: #456b95; }
+
+    footer.page-foot {
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.62);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f7da1;
+      box-shadow: 0 16px 40px rgba(59,130,246,0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="frame">
+      <div class="inner">
+        <section class="hero">
+          <span class="kicker">📅 분석 기준일: 2026년 2월 26일</span>
+          <h1>J님의 사주 노트</h1>
+          <p class="subtitle">공유용으로 개인정보와 사주 간지를 가린 개인 리포트입니다.</p>
+          <p class="notice">이름·생년월일·출생지·연월일시 간지는 공개하지 않았습니다. 오행 비율과 해석 요지만 담았습니다. 검색 노출을 줄이기 위해 이 페이지는 noindex로 두었습니다.</p>
+        </section>
+
+        <article class="card profile">
+          <span class="emoji" aria-hidden="true">🌳</span>
+          <h2>J님</h2>
+          <p class="role">개인 리포트 · 공유용</p>
+          <div class="badges">
+            <span class="badge">생년월일 비공개</span>
+            <span class="badge">남자</span>
+            <span class="badge">출생지 비공개</span>
+          </div>
+          <div class="ilju">
+            <strong>일주 □□</strong>
+            <span>목 기질 · 큰 나무 · 리더</span>
+          </div>
+          <div class="bars" aria-label="오행 구성">
+            <div class="bar-row"><span class="bar-label">🌲 목</span><div class="bar-track"><div class="bar-fill mok" style="width:50%"></div></div><span class="bar-val">50%</span></div>
+            <div class="bar-row"><span class="bar-label">🔥 화</span><div class="bar-track"><div class="bar-fill hwa" style="width:13%"></div></div><span class="bar-val">13%</span></div>
+            <div class="bar-row"><span class="bar-label">🌍 토</span><div class="bar-track"><div class="bar-fill to" style="width:0%"></div></div><span class="bar-val warn">0%⚠️</span></div>
+            <div class="bar-row"><span class="bar-label">⚙️ 금</span><div class="bar-track"><div class="bar-fill geum" style="width:13%"></div></div><span class="bar-val">13%</span></div>
+            <div class="bar-row"><span class="bar-label">💧 수</span><div class="bar-track"><div class="bar-fill su" style="width:25%"></div></div><span class="bar-val">25%</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">🎯 리더십</span>
+            <span class="tag">📚 학구열</span>
+            <span class="tag">💪 독립심</span>
+            <span class="tag">🌟 명예중시</span>
+          </div>
+        </article>
+
+        <section>
+          <div class="section-title">
+            <h2>🔍 개인 사주 분석</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="card analysis" style="margin-top:20px">
+            <div class="person-head">
+              <span class="emoji" aria-hidden="true">🌳</span>
+              <div>
+                <h3>J님</h3>
+                <p>생년월일·출생지 비공개 · 남 · 일주 □□ · 현재 대운</p>
+              </div>
+            </div>
+
+            <div class="callout purple">
+              <div class="ctitle">🌳 본연의 기질</div>
+              <p>양목 — 하늘을 향해 뻗는 큰 나무. 자존심 강하고 리더십이 있으며 이상이 높음.</p>
+              <p>일지의 수 기운이 정인(正印) → 깊이 사색하고 배우기를 좋아하는 학자적 기질</p>
+              <p>종합: 내면의 지혜를 현실로 구현하는 '지장(智將)'</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="box">
+                <h4>⚖️ 십성 분포 &amp; 장단점</h4>
+                <p class="summary">비겁 4 · 식상 1 · 재성 0 · 관성 1 · 인성 2</p>
+                <div class="callout green">
+                  <div class="ctitle">✅ 강점</div>
+                  <p>💪 강력한 주체성 — 비겁 4개, 독립심과 추진력</p>
+                  <p>📚 깊이 있는 지성 — 정인 2개, 학문 성취에 유리</p>
+                  <p>🏅 명예와 원칙 — 정관이 강한 비겁을 제어</p>
+                </div>
+                <div class="callout red">
+                  <div class="ctitle">❌ 약점</div>
+                  <p>💰 재성의 부재(무재사주) — 재물 관리·결실 능력 부족</p>
+                  <p>⚔️ 군겁쟁재 — 동업·보증·금전 거래 극히 주의!</p>
+                  <p>🗣️ 고집이 세고 타협이 어려울 수 있음</p>
+                </div>
+              </div>
+
+              <div class="box">
+                <h4>🎨 오행 보완책</h4>
+                <div class="callout yellow">
+                  <div class="ctitle">🌍 토(土) 보충 — 최우선!</div>
+                  <p>색상: 노란색·베이지·황토색</p>
+                  <p>습관: 등산, 흙길 걷기, 텃밭, 도예</p>
+                  <p>음식: 단호박, 고구마, 된장, 청국장</p>
+                </div>
+                <div class="callout red">
+                  <div class="ctitle">🔥 화(火) 보충</div>
+                  <p>색상: 붉은색·주황색·분홍색</p>
+                  <p>습관: 아침 햇볕, 유산소 운동, 생각을 말·글로 표현</p>
+                  <p>공간: 조명 밝게, 캔들·향 활용</p>
+                </div>
+              </div>
+
+              <div class="box">
+                <h4>📊 영역별 종합 운세</h4>
+                <div class="fortunes">
+                  <div class="fortune">
+                    <p class="label">💰 재물운</p>
+                    <p>현재 대운이 재물의 결정적 시기. 이 시기에 안정적으로 자산 형성하되, 경쟁자에 의한 손실 경계</p>
+                  </div>
+                  <div class="fortune">
+                    <p class="label">❤️ 연애·결혼</p>
+                    <p>재성 없어 이성관계가 어려울 수 있음. 현재 대운에 기회 강하게 들어와 있음</p>
+                  </div>
+                  <div class="fortune">
+                    <p class="label">💼 직업 적성</p>
+                    <p>교육·연구·컨설팅·법조·의료. 전문 지식으로 독립적 활동할 때 최대 역량 발휘</p>
+                  </div>
+                  <div class="fortune">
+                    <p class="label">🏥 건강</p>
+                    <p>컨디션과 스트레스 관리가 필요. 꾸준한 운동·명상이 도움이 됩니다.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="box">
+                <h4>🗓️ 추천 루틴</h4>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" data-tab="morning" aria-pressed="true">🌅 아침</button>
+                  <button type="button" role="tab" data-tab="week" aria-pressed="false">📅 주간</button>
+                  <button type="button" role="tab" data-tab="month" aria-pressed="false">📆 월간</button>
+                </div>
+                <div class="routine-panel" data-panel="morning">
+                  <div class="routine-list">
+                    <div>☀️ 햇볕 쬐며 5분 명상 (화 기운 보충, 생각 정리)</div>
+                    <div>🍳 따뜻한 차 + 아침 식사 꼭 챙기기 (토 기운 보충)</div>
+                    <div>📝 오늘의 실천 목표 3가지 적기 (생각→행동 전환)</div>
+                  </div>
+                </div>
+                <div class="routine-panel" data-panel="week" hidden>
+                  <div class="routine-list">
+                    <div>🏃 주 2회 이상 조깅·등산 (화 기운 활성화)</div>
+                    <div>💵 매주 일요일 저녁 수입·지출 점검 (재물 현실감각)</div>
+                    <div>✍️ 블로그·SNS에 전문 지식 공유 (표현 연습)</div>
+                  </div>
+                </div>
+                <div class="routine-panel" data-panel="month" hidden>
+                  <div class="routine-list">
+                    <div>🎨 도예·요리·악기 등 손으로 만드는 활동 도전</div>
+                    <div>🎁 감사한 사람에게 작은 선물 (군겁쟁재 긍정 해소)</div>
+                    <div>📊 한 달 성과 정리하며 성취감 확인</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>🔥 2026년 운세</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="callout red" style="margin-top:20px">
+            <div class="ctitle">⚡ 강력한 화(火) 기운의 해!</div>
+            <p>2026년은 하늘과 땅이 모두 강렬한 불(火)의 기운으로 가득한 해입니다.</p>
+            <p>아이디어와 재능을 밖으로 펼치기에 유리한 흐름이므로, 활동의 초점을 선명하게 두는 것이 중요합니다.</p>
+          </div>
+          <article class="card year-card" style="margin-top:16px">
+            <span class="emoji" aria-hidden="true">🌳</span>
+            <h3>재능을 마음껏 펼칠 해</h3>
+            <span class="pill">🔥 화(火) = 식상(食傷)</span>
+            <div style="margin-top:16px">
+              <div class="callout green">
+                <div class="ctitle">🚀 재능을 마음껏 펼칠 최고의 해!</div>
+                <p>자신의 아이디어와 재능을 발휘하여 새로운 소득을 창출하기에 최적의 시기.</p>
+                <p>식상(火)은 재성(土)을 만들어내는 원천(火生土)!</p>
+              </div>
+            </div>
+            <div class="desc">
+              <p>→ 적극적으로 활동 영역을 넓히고, 과감한 투자적 지출에 집중.</p>
+              <p>→ 자기계발·사업 확장·새로운 프로젝트에 주도권 발휘</p>
+            </div>
+          </article>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>🌈 오행 보완 &amp; 생활 가이드</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="grid-2" style="margin-top:20px">
+            <article class="card guide">
+              <h3>🏠 공간 배치 &amp; 색상 가이드</h3>
+              <div class="guide-item">
+                <span class="marker">🌍</span>
+                <div>
+                  <strong>토(土) 보충 — 최우선</strong>
+                  <p>베이지·노란색 러그·소파, 흙으로 만든 도자기·토분 장식품</p>
+                </div>
+              </div>
+              <div class="guide-item">
+                <span class="marker">🔥</span>
+                <div>
+                  <strong>화(火) 보충</strong>
+                  <p>붉은색·주황·분홍 소품, 밝은 조명, 캔들·향</p>
+                </div>
+              </div>
+            </article>
+            <article class="card guide">
+              <h3>⚠️ 오행 취약점</h3>
+              <div class="callout red" style="margin-top:16px">
+                <div class="ctitle">🌳 토(土, 재성) 없음</div>
+                <p>현실감각, 꾸준함, 재물 관리 능력 보완 필요</p>
+              </div>
+              <div class="callout yellow" style="margin-top:12px">
+                <div class="ctitle">🙏 생활에 남기는 태도</div>
+                <p>이상이 구름에만 머물지 않도록, 눈에 보이는 토대 위에서 꿈을 펼치는 편이 좋습니다.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="page-foot">개인 사주 공유 페이지 · 분석 기준일 2026.02.26 · 개인정보는 가린 버전입니다</footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll('.tabs button');
+    const panels = document.querySelectorAll('.routine-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.tab;
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+      });
+    });
+  </script>
+</body>
+</html>
